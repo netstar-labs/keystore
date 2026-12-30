@@ -38,7 +38,9 @@ expect_refusal() {
     local what=$1 pattern=$2; shift 2
     local out
     if out=$("$@" 2>&1); then fail "expected a refusal: $what"; fi
-    printf '%s' "$out" | grep -Eq "$pattern" || fail "$what: refused for the wrong reason: $out"
+    # Not a pipe: grep -q exits at the first match, and under pipefail a printf still writing
+    # dies of SIGPIPE, which would report a correct refusal as the wrong one.
+    grep -Eq "$pattern" <<<"$out" || fail "$what: refused for the wrong reason: $out"
     ok "refused: $what ($pattern)"
 }
 
