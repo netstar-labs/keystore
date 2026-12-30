@@ -14,8 +14,9 @@ Prepared by zxdev · Go engineering across NetSTAR Labs · Living practice, in d
 4. Build, harden, ship — L1–L4, bookended by the A1–A7 audit suite
 5. **In practice** — one evening, scaffold to a public release *(case study)*
 
-> All figures and quotes below are drawn from this account's own handbook
-> (github.com/netstar-labs) and the keystore repository's own git history.
+> All figures and quotes below are drawn from this account's own prompts and manuals, published as
+> [zxdev/audits](https://github.com/zxdev/audits), and the keystore repository's own git history.
+> The published copies are later, generalised versions of the ones used here.
 
 ---
 
@@ -40,8 +41,8 @@ goes wrong, built backward from the mistake toward the check that would have cau
 > `x/crypto`'s own `IDKey` call directly and a recorded hash was pinned — not recalled from
 > memory, run.
 
-Source: `handbook/prompts/claude-code-reasoning.md` — copied verbatim into every new Go repo's
-`.claude/CLAUDE.md` by the scaffold step.
+Source: the Go manual, copied into every new Go repo's `.claude/CLAUDE.md` by the scaffold step;
+published as [claude-code-reasoning-go.md](https://github.com/zxdev/audits/blob/v0.1.0/manuals/claude-code-reasoning-go.md).
 
 ---
 
@@ -64,7 +65,7 @@ file, symbol or dependency in a diff names the rung that let it past.
 > to point to, so its wins are invisible by construction. And the artifact is always the
 > sentence, not the intent: "I considered reuse" doesn't count, naming the disqualifier does.
 
-Source: `handbook/agents/least-code.md`.
+Source: [least-code.md](https://github.com/zxdev/audits/blob/v0.1.0/agents/least-code.md).
 
 ---
 
@@ -86,8 +87,8 @@ decides to run it.
 > A prompt becomes a skill when it needs to trigger itself, unasked. A skill — or a plain
 > request — can then delegate to one agent, or to a whole workflow of them.
 
-Source: `handbook/prompts/README.md` (the prompt set) and `prompt-to-skill.md`; this session's
-own Agent and Workflow tool definitions.
+Source: [the prompt set](https://github.com/zxdev/audits/blob/v0.1.0/README.md); this session's own Agent and Workflow tool
+definitions.
 
 ---
 
@@ -105,7 +106,8 @@ Claude, one question at a time, before either is written down.
 > Same shape, two live examples this week: a from-scratch keystore module, and a Phase-A
 > keystore design document under review on an upstream k3sm pull request.
 
-Source: `handbook/prompts/D0-interview.md`, `D1-roadmap.md`, `D2-scope.md`, `D3-scaffold.md`.
+Source: [D0-interview.md](https://github.com/zxdev/audits/blob/v0.1.0/D0-interview.md), [D1-roadmap.md](https://github.com/zxdev/audits/blob/v0.1.0/D1-roadmap.md),
+[D2-scope.md](https://github.com/zxdev/audits/blob/v0.1.0/D2-scope.md), [D3-scaffold.md](https://github.com/zxdev/audits/blob/v0.1.0/D3-scaffold.md).
 
 ---
 
@@ -126,7 +128,7 @@ diff-scoped, as the pre-flight gate.
 > mutants; L3/L3b added live Linux/OpenSSL interop and a real multi-process topology tier —
 > contention, `SIGKILL` loops, cross-uid, a fleet run.
 
-Source: `handbook/prompts/L1–L4`; `github.com/netstar-labs/keystore` git log, merge commits
+Source: [the L1–L4 prompts](https://github.com/zxdev/audits/blob/v0.1.0/README.md#the-prompts); `github.com/netstar-labs/keystore` git log, merge commits
 `test/L2-mutation-hardening` and `test/L3b-topology`.
 
 ---
